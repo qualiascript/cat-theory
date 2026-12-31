@@ -21,3 +21,5 @@ import Guide.SieveSubobjects
 import Guide.SheafDensity
 import Guide.Plus
 import Guide.Sheafification
+import Guide.SheafClassifier
+import Guide.SheafTopos

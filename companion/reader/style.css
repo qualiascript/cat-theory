@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light dark;
+  --page:light-dark(#fffefb,#181b1e); --ink:light-dark(#222c37,#eeeee9);
+  --muted:light-dark(#5e6874,#a9b5c1); --rule:light-dark(#e2e3de,#373e43);
+  --panel:light-dark(#f6f7f3,#202528); --accent:light-dark(#254b8a,#a4c0ff);
+  --head:66px; --serif:Georgia,'Liberation Serif',serif;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  font:15px/1.55 system-ui,sans-serif; background:var(--page); color:var(--ink);
+}
+.Checked {--tone:light-dark(#14654e,#7ddabd)}
+.Stronger {--tone:light-dark(#684595,#c9abff)}
+.Refuted {--tone:light-dark(#ac304a,#ff93a7)}
+.Repair {--tone:light-dark(#995009,#ffbd73)}
+.Open {--tone:light-dark(#2f5798,#93bdff)}
+.Context {--tone:light-dark(#626674,#b3b9c3)}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,pre {margin:0}
+body:has(dialog[open]) {overflow:hidden}
+a {color:inherit; text-decoration:none}
+a:hover {text-decoration:underline; text-underline-offset:.2em}
+button {cursor:pointer; color:inherit; font:inherit; background:none; border:0; padding:0}
+:is(a,button):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+header,.brand,#legend,.chapter-meta,footer,.source-head,.note-nav,.status,.proof {display:flex; align-items:center}
+header {height:var(--head); position:sticky; top:0; z-index:3; background:var(--page); border-bottom:1px solid var(--rule); padding:0 2.4vw; gap:20px}
+.brand {font:600 23px var(--serif);letter-spacing:-.7px; gap:10px; white-space:nowrap}
+.brand svg {color:var(--accent)}
+.edition {border-left:1px solid var(--rule); padding-left:20px; color:var(--muted); font-size:14px}
+#legend {gap:16px; margin-left:auto}
+.status {color:var(--tone); font:600 12px/1.4 system-ui,sans-serif; gap:5px}
+.status b {font-size:15px; line-height:1; width:1em; text-align:center}
+.plain,.close {color:var(--muted); font:20px system-ui; min-width:32px; height:34px; border-radius:8px}
+.help {border:1px solid var(--rule); font-size:15px;border-radius:50%; height:29px; min-width:29px}
+.plain:hover,.close:hover,nav a:hover,.proof:hover,.note-nav a:hover {background:var(--panel);color:var(--ink);text-decoration:none}
+.layout {max-width:1560px; margin:auto;display:grid;grid-template-columns:clamp(220px,19vw,292px) minmax(0,1fr) clamp(300px,26vw,400px)}
+nav,aside {position:sticky;top:var(--head);height:calc(100dvh - var(--head));overflow:auto;scrollbar-width:thin}
+nav {background:var(--panel); padding:18px 14px 36px; border-right:1px solid var(--rule)}
+nav h2,.chapter-meta,#note small,#filename,.eyebrow {font:600 11px/1.5 system-ui,sans-serif; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted)}
+nav h2 {margin:14px 11px 12px}
+nav h2:not(:first-child) {margin-top:30px}
+nav a {display:flex;align-items:baseline;gap:10px;padding:7px 10px;border-radius:6px;font-size:13px;line-height:1.45}
+nav a span {color:var(--muted);font:12px var(--mono); min-width:18px}
+nav a:hover {background:var(--rule)}
+nav a[aria-current] {color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); font-weight:650}
+nav a[aria-current] span {color:inherit}
+main {padding:44px clamp(29px,4.2vw,78px) 7em;min-width:0}
+.chapter-meta,footer,.note-nav {justify-content:space-between}
+.chapter-meta a,#raw {font:500 13px system-ui;text-transform:none;letter-spacing:0;color:var(--muted)}
+h1 {font:500 clamp(36px,3.35vw,56px)/1.09 var(--serif); letter-spacing:-1.2px;margin:15px 0 13px}
+#strip {display:flex;gap:4px;margin:0 0 26px}
+#strip a {flex:1;padding:10px 0}
+#strip a:before {display:block;content:"";height:5px;border-radius:1px;background:var(--tone);opacity:.48}
+#strip a:is(:hover,[aria-current]):before {opacity:1; transform:scaleY(1.6)}
+article {font:19px/1.68 var(--serif); overflow-wrap:anywhere}
+article h2,article h3 {font:500 29px/1.25 var(--serif);margin:1.55em 0 .65em;letter-spacing:-.35px}
+article h3 {font-size:23px}
+article h2:first-child {margin-top:0}
+article p,article pre {margin-bottom:1em}
+article pre {font:14px/1.55 var(--mono);white-space:pre-wrap}
+article .item {padding-left:1.1em;text-indent:-.9em;margin-bottom:.5em}
+code {font: .82em/1.4 var(--mono);background:color-mix(in srgb,currentColor 6%,transparent);border-radius:4px;padding:.06em .2em}
+.passage {position:relative;scroll-margin-top:calc(var(--head) + 30px);border-radius:6px;margin:0 -12px 15px;padding:7px 12px;color:var(--tone)}
+.passage :last-child {margin-bottom:0}
+.passage:hover,.passage.active {background:color-mix(in srgb,var(--tone) 6%,transparent)}
+.passage.active {box-shadow:inset 3px 0 var(--tone)}
+.passage > a {display:block;color:var(--tone)}
+.passage > a:hover {text-decoration:none}
+.tags {display:flex;flex-wrap:wrap;gap:5px 13px; align-items:center; margin:1px 0 7px}
+.tags a {padding:3px 0; font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.2px}
+.tags a[aria-current] {text-decoration:underline;text-underline-offset:3px}
+.tags .ref {font:11px var(--mono)}
+footer {margin-top:42px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--accent);gap:18px}
+footer a:last-child {margin-left:auto;text-align:right}
+aside {border-left:1px solid var(--rule)}
+#note {padding:44px clamp(20px,2vw,34px);overflow-wrap:anywhere}
+.note-nav {border-bottom:1px solid var(--rule);padding-bottom:15px; margin-bottom:22px}
+.note-nav a {border:1px solid var(--rule);padding:4px 10px;font-size:15px;border-radius:6px;margin-left:6px}
+#note .status {font-size:13px;display:inline-flex}
+#note h2,dialog h2 {font:500 25px/1.25 var(--serif);letter-spacing:-.35px;margin:12px 0 15px}
+#note p,dialog p {color:var(--muted);font-size:14px;line-height:1.65}
+#note h3 {font-size:13px;font-weight:650;margin:25px 0 6px}
+#note .location {font:12px var(--mono);color:var(--muted);display:block;margin:20px 0}
+.proof {border-top:1px solid var(--rule); padding:11px 0;gap:8px;justify-content:space-between}
+.proof span:first-child {min-width:0}
+.proof strong,.proof em {display:block; font:600 13px/1.5 var(--mono);color:var(--accent)}
+.proof em {color:var(--muted);font:12px/1.6 var(--mono)}
+.more {display:block;padding:9px 0;border-top:1px solid var(--rule);font-size:13px}
+.more .status {display:flex!important;margin-bottom:5px}
+dialog {background:var(--page); color:var(--ink); border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 80px #0002;padding:28px;width:min(92vw,510px);max-height:87dvh}
+dialog::backdrop {background:#15202d66}
+.close {position:absolute;right:14px;top:14px;font-size:25px}
+#definitions {margin:16px 0}
+#definitions div {display:grid;grid-template-columns:95px 1fr;gap:12px;border-top:1px solid var(--rule);padding:10px 0;font-size:13px}
+#source {width:min(95vw,1050px);padding:0;overflow:hidden}
+.source-head {padding:15px 58px 15px 23px;border-bottom:1px solid var(--rule);gap:10px;justify-content:space-between;overflow-wrap:anywhere}
+#filename {text-transform:none;letter-spacing:0;font:12px var(--mono)}
+.source-head h2 {font:600 16px var(--mono);margin:5px 0 0}
+#raw {flex-shrink:0}
+#code {height:68dvh;overflow:auto;padding:12px 0 30vh;font:14px/1.65 var(--mono);tab-size:2}
+#code span {display:block;min-width:100%;width:max-content;padding-right:23px}
+#code span:before {content:attr(data-line);display:inline-block;width:4ch;text-align:right;padding:0 1em;color:var(--muted)}
+#code .target {background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 3px 0 var(--accent);font-weight:600}
+#menu {display:none}
+@media(max-width:1190px){
+  #menu {display:block}
+  #drawer nav a {padding-block:12px}
+  .layout {max-width:1110px;grid-template-columns:minmax(0,1fr) 310px}
+  .layout>nav,.edition {display:none}
+  #drawer {padding:0}
+  #drawer nav {position:static;height:auto;border:0}
+  #drawer .close {z-index:2}
+}
+@media(max-width:860px){
+  :root {--head:56px}
+  .layout {display:block}
+  #margin {display:none}
+  main {max-width:740px;margin:auto;padding:30px 6vw}
+  #legend {display:none}
+  .help {margin-left:auto}
+  #note {padding:26px 22px}
+  .note-nav {padding-right:35px}
+  .tags a {min-height:40px;display:flex;align-items:center}
+  .tags {gap:0 13px}
+  .close,.plain {min-width:40px;min-height:40px}
+  header {gap:10px}
+  .brand {font-size:21px}
+  article {font-size:18px}
+  #strip {gap:3px;margin-bottom:16px}
+  #strip a {padding:15px 0}
+  #code {font-size:12px}
+  #key {padding:21px}
+  #key h2 {padding-right:20px}
+  #definitions div {grid-template-columns:1fr;gap:5px}
+  #note .location {line-height:1.8}
+}

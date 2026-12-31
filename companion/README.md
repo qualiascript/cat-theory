@@ -2,9 +2,17 @@
 
 This is a separate working notebook for the guide. The original chapters remain the reading path. Each entry here points to a passage, identifies a mathematical assertion or question, and records what a proof would need. The wording in the tables is a paraphrase. Some rows deliberately test a stronger reading or a converse.
 
-**Current inventory** · 237 entries across 24 chapters. 88 have local Lean evidence, including definitions, strengthened results and counterexamples. The other 149 cover proposed proof work, qualifications and context. A single entry can require several theorems, and a review note may concern a missing hypothesis. Related sentences are grouped when they would use the same proof.
+**Current inventory** · 238 entries across 24 chapters. 90 have local Lean evidence, including definitions, strengthened results and counterexamples. The other 148 cover proposed proof work, qualifications and context. A single entry can require several theorems, and a review note may concern a missing hypothesis. Related sentences are grouped when they would use the same proof.
 
-[Build and migration plan](MATHLIB.md) · [Lean entry point](Guide.lean) · [Inventory checker](check_inventory.py)
+[Annotated reader](reader/index.html) · [Build and migration plan](MATHLIB.md) · [Lean entry point](Guide.lean) · [Inventory checker](check_inventory.py)
+
+### Read the original chapters with annotations
+
+Open [the reader](reader/index.html) in a browser from the local checkout. Choose any chapter and select a colored passage to see its exact claim and explanation. The file links in the margin open the corresponding Lean declarations with line numbers. Try [the sheaf classifier](reader/index.html#II.7.11) or [the fixed-point counterexample](reader/index.html#I.12.05).
+
+A color belongs to an inventory entry. Multiple numbered labels can share the same lines. For example, a proof about a section of application and a counterexample about arbitrary set functions both refer to the same passage in I.12. The red label identifies the reading ruled out by the counterexample. A repair note describes a gap or a qualification, which can leave the conclusion intact.
+
+The reader works offline. After editing a chapter, claim or proof, run `python3 companion/reader/build.py` from the repository root to regenerate the snapshot. Add `--check` to verify it without writing files.
 
 ### II.3–5 in Lean
 
@@ -12,7 +20,7 @@ The [proof walkthrough](MATHLIB.md#from-substitution-to-logic) follows [base cha
 
 ### II.6–7 in Lean
 
-[From sieves to sheafification](MATHLIB.md#from-sieves-to-sheafification) compares the guide’s matching families and gluing test with Mathlib. It then uses the same families to describe plus, checks left exact sheafification for set-valued presheaves on a small site, and exhibits every such sheaf as a colimit of sheafified representables.
+[From sieves to sheafification](MATHLIB.md#from-sieves-to-sheafification) compares the guide’s matching families and gluing test with Mathlib. It then uses the same families to describe plus, checks left exact sheafification for set-valued presheaves on a small site, and exhibits every such sheaf as a colimit of sheafified representables. The [closed-sieve classifier](MATHLIB.md#closed-sieves-and-the-sheaf-topos) completes the proof that set-valued sheaves form an elementary topos and brings the logic of II.5 to sheaves.
 
 ### What connects the chapters?
 
@@ -61,13 +69,13 @@ That last question changes the proof obligation. A universal property often give
 | [II.4 · Locally Cartesian Closed Categories](claims/II04.md) | 11 | 9 | 0 | 2 | 0 |
 | [II.5 · Subobject Classifiers](claims/II05.md) | 18 | 16 | 0 | 1 | 1 |
 | [II.6 · Sheaves](claims/II06.md) | 10 | 7 | 0 | 2 | 1 |
-| [II.7 · Category of Sheaves](claims/II07.md) | 12 | 9 | 1 | 2 | 0 |
+| [II.7 · Category of Sheaves](claims/II07.md) | 13 | 11 | 0 | 2 | 0 |
 | [II.8 · n-Categories](claims/II08.md) | 11 | 1 | 3 | 5 | 2 |
 | [II.9 · Homotopies](claims/II09.md) | 10 | 0 | 3 | 5 | 2 |
 | [II.10 · Simplicial Sets](claims/II10.md) | 11 | 0 | 1 | 9 | 1 |
 | [II.11 · Quasicategories](claims/II11.md) | 11 | 2 | 0 | 6 | 3 |
 | [II.12 · Kan Fibrations](claims/II12.md) | 12 | 2 | 2 | 7 | 1 |
-| **Total** | **237** | **88** | **50** | **79** | **20** |
+| **Total** | **238** | **90** | **49** | **79** | **20** |
 
 ### Keeping the inventory useful
 

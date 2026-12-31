@@ -197,6 +197,28 @@ One application gives separation, so two sections that agree locally coincide. T
 
 [SheafDensity](Guide/SheafDensity.lean) needs only the left adjoint to inclusion. Present the underlying presheaf of F as a colimit of representables indexed by its category of elements taken oppositely. The left adjoint preserves that colimit. Its counit identifies the new vertex with F, giving a presentation by **sheafified** representables even on sites where representables fail the sheaf condition.
 
+### Closed sieves and the sheaf topos
+
+The question in [II.7.11](claims/II07.md) is why the classifier for sheaves uses **closed** sieves. Fix a mono i from F to G and a section x of G over X. Its truth value records where x belongs to F.
+
+```text
+χᵢ(x) = { f : Y → X  |  there is a y in F(Y) with i_Y(y) = x restricted along f }
+```
+
+Restricting x pulls this sieve back. Now suppose the restriction along f lifts on a covering sieve of Y. The local lifts agree on overlaps because i is injective at each stage. They glue in F, and their image agrees with the original restriction by separation in G. Thus f itself belongs to χᵢ(x). This is precisely J-closedness.
+
+Mathlib proves that the presheaf of closed sieves is a sheaf. [SheafClassifier](Guide/SheafClassifier.lean) gives it the remaining classifier data. Truth selects the maximal sieve. A section has maximal truth value exactly when it lifts through i, as one sees by testing the identity arrow. Factoring through the pointwise range gives the pullback square. For uniqueness, evaluate any competing square at each stage. An arrow belongs to a sieve exactly when restriction along that arrow is maximal, so the square determines the entire sieve.
+
+[SheafTopos](Guide/SheafTopos.lean) combines this classifier with Mathlib’s finite limits and cartesian closure. The inclusion preserves exponentials. In fact, for any presheaf A and sheaf G, the presheaf exponential G^A is a sheaf. The proof uses the fact that sheafification preserves binary products. The theorem `elementaryTopos` takes only the base category and a Grothendieck topology. For object and arrow universes u and v it uses sheaves valued in `Type (max u v)`. The functor `subobjects` specializes the Heyting algebra construction of II.5 to these sheaves.
+
+On a small site, write a for sheafification. The following bijections explain the relation to the sieve calculation in II.6.
+
+```text
+J-closed sieves on X  ≃  Hom(yX, Ωⱼ)  ≃  Hom(a(yX), Ωⱼ)  ≃  Sub(a(yX))
+```
+
+The first hom-set is in presheaves and the second is in sheaves. Yoneda gives the first bijection, the reflection adjunction gives the second and the classifier gives the third. The theorem `closedSieveEquiv_pullback` checks that these bijections respect restriction along every arrow. This works even when yX itself fails the sheaf condition.
+
 ## Order of work
 
 The chapter numbers remain the reading order. Use the following order for shared definitions and proofs. The “Builds on” links in the inventory are conceptual dependencies. They do not require importing a chapter wholesale.
@@ -207,10 +229,10 @@ The chapter numbers remain the reading order. Use the following order for shared
 | 2. Universal properties | I.6–7, I.9, II.1–2 | Use cones, `IsLimit`, `IsColimit`, `Over`, `Adjunction` and `Functor.IsLeftKanExtension`. Recover products from a discrete pair and equalizers from a parallel pair. Then port the proof for arbitrary H in the [existing Kan file](../CatTheory/Kan.lean) and derive the dual. |
 | 3. Computation | I.10–12 | Package the existing tree layer as a Mathlib endofunctor. Supply `IsInitial` and `IsTerminal` from fold and unfold uniqueness. Use `Adjunction.toMonad` for state. Instantiate the guide's evaluation laws from cartesian closure. Keep term conversion separate from termination. |
 | 4. Indexed logic | II.3–5 | Both adjunctions, the local closure criterion and local closure of elementary topoi are checked. Images, both quantifiers, finite colimits and the Heyting-algebra-valued subobject functor follow from the elementary topos axioms. |
-| 5. Descent | II.6–7 | Sieve substitution, gluing, both extreme topologies and density are checked. The small-site construction connects matching families to plus, double plus, the adjunction and preservation of finite limits. |
+| 5. Descent | II.6–7 | Sieve substitution, gluing, both extreme topologies and density are checked. The small-site construction connects matching families to double plus and left exact sheafification. The closed-sieve classifier completes the elementary topos proof. |
 | 6. Higher structure | II.8–12 | Use bicategories for interchange, then paths modulo endpoint-fixed homotopy for the fundamental groupoid. Specialize density to simplicial sets. Compare inner and outer horns on the walking-arrow nerve. Use explicit paths for higher identity questions. |
 
-**Recommended next proof.** Identify subobjects of the sheafification of yX with J-closed sieves on X. This is the next step toward the sheaf classifier in [II.7.11](claims/II07.md).
+**Recommended next proof.** Compute the Heyting operations on closed sieves. In particular, show how taking the J-closure of a union computes disjunction, then test excluded middle on a concrete site.
 
 ## Interfaces and limits
 

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cattheory.org · Annotated edition</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="book.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header>
+    <button class="plain" id="menu" aria-label="Open chapters">☰</button>
+    <a class="brand" href="#I.1">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M6 8H26V28H6ZM7 9 26 28M22 4l4 4-4 4M22 24l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="6" cy="8" r="4" fill="currentColor"/><circle cx="6" cy="28" r="3" fill="currentColor"/>
+      </svg>cattheory.org
+    </a>
+    <span class="edition">Annotated edition</span>
+    <button id="legend" aria-label="How to read the colors"></button>
+    <button class="plain help" aria-label="Reading key" id="help">?</button>
+  </header>
+  <div class="layout">
+    <nav aria-label="Chapters" id="contents"></nav>
+    <main>
+      <div class="chapter-meta"><span id="part"></span><a id="original" target="_blank" rel="noopener">Original ↗</a></div>
+      <h1 id="heading"></h1>
+      <div id="strip" aria-label="Jump to a claim"></div>
+      <article id="text"></article>
+      <footer></footer>
+    </main>
+    <aside id="margin"><div id="note" aria-live="polite"></div></aside>
+  </div>
+  <dialog id="drawer"><button class="close" aria-label="Close">×</button><div></div></dialog>
+  <dialog id="key"><button class="close" aria-label="Close">×</button>
+    <h2>Reading the annotations</h2>
+    <p>Choose a colored passage to see the specific claim, its scope and any Lean evidence. Colors describe the claims in the margin. Several claims can share a passage. Select a numbered label to switch between them. A red flag can refer to a proposed extension of a correct statement.</p>
+    <div id="definitions"></div>
+    <p>Unmarked text has no inventory entry. The original chapters are unchanged.</p>
+  </dialog>
+  <dialog id="source" aria-label="Lean source">
+    <div class="source-head"><div><small id="filename"></small><h2 id="symbol"></h2></div>
+      <a id="raw" target="_blank" rel="noopener">Open file ↗</a>
+      <button class="close" aria-label="Close Lean source">×</button>
+    </div>
+    <pre id="code"></pre>
+  </dialog>
+  <noscript>Enable JavaScript to read the annotations. <a href="https://cattheory.org/">Open the original guide</a>.</noscript>
+</body>
+</html>
