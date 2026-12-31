@@ -1,0 +1,16 @@
+---
+layout: default
+title: cattheory.org
+---
+{% capture guide %}{% include_relative README.md %}{% endcapture %}
+{% capture reader %}
+</h1>
+<p style="padding: 1em 1.2em; background: #eef7f3; border-left: 4px solid #14654e;">
+  <a href="{{ '/companion/reader/' | relative_url }}" style="color: #125840; font-weight: 600;">
+    Open the annotated reader →
+  </a><br>
+  Read all 24 chapters with color-coded claims, Lean proofs and correction notes.
+</p>
+{% endcapture %}
+{% comment %}The included README still links to Markdown files. Pages serves the chapters as HTML.{% endcomment %}
+{{ guide | markdownify | replace: '.md"', '.html"' | replace_first: '</h1>', reader }}
