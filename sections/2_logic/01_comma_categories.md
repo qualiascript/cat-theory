@@ -13,7 +13,7 @@ transformation `alpha_y :: [D, C] ^ I` are themselves natural transformations. T
 `F, G :: [C, D ^ C]`, as such, let us remove the commutativity condition.
 
 Then, we simply have two functors `F :: [C, D]`, `G :: [E, D]` and we wish to construct the category of morphisms
-`a : F x -> G y`, for any `x, y :: C`. Notice that if instead the condition was `F x = G y`, this would induce a
+`a : F x -> G y`, for any `x :: C`, `y :: E`. Notice that if instead the condition was `F x = G y`, this would induce a
 pullback. Instead, we have two equality conditions: `F x` must equal the starting point and `G y` must equal the
 destination of a morphism. In other words, in the morphism category `D ^ I`, if we denote the initial object of `I`
 as `0` and the terminal object as `1`, we have that for `M :: D ^ I`, `M 0 = F x`, `M 1 = G y`.
@@ -48,20 +48,20 @@ represent the best possible approximation in the category.
 Consider `F -| G`, `F : C -> D`, `G : D -> C`, so that `hom_D(F a, b) ~= hom_C(a, G b)`. This is a natural bijection,
 so it induces a natural isomorphism of comma categories `F \/ id D ~= id C \/ G`. Then, for any `x :: D`, a terminal
 object in `F \/ x` is isomorphic to a terminal object in `id C \/ G x`. The terminal object is given by `id(G x)`,
-as morphisms in the comma category are exactly `hom_C(x, G x)`. As such, the right side `hom_C(G x, G x)` is
+as morphisms in the comma category into it are exactly the arrows into `G x` themselves. As such, the right side `hom_C(G x, G x)` is
 isomorphic on the left with `hom_D(F G x, x)`, which is our `counit` natural transformation.
 
-We also have that `F \/ x` always has an initial object for any `x :: D`. It is given by `id(F x)`, so that we have
-`hom_D(F x, F x)` isomorphic to `hom_C(x, G F x)`. This gives us our `unit` operation, so `counit` is sufficient
-to create the adjunction. Thus, if `F \/ x` has a terminal object for all `x :: D`, or in other words, `F \/ id D`
-has a terminal object, it has a right adjoint. In fact, the two concepts are naturally isomorphic both globally for
-`F` and for any `F x`. By similar logic, if `id C \/ G` has an initial object, it is the left adjoint of `G`.
+We also have that `x \/ G` always has an initial object for any `x :: C`. It is given by `id(F x)`, so that we have
+`hom_D(F x, F x)` isomorphic to `hom_C(x, G F x)`. This gives us our `unit` operation, so a universal `counit` is sufficient
+to create the adjunction. Thus, if `F \/ x` has a chosen terminal object for all `x :: D`, or in other words, `F \/ id D`
+has a chosen terminal object in each fiber over `D`, `F` has a right adjoint. In fact, the two concepts are naturally isomorphic both globally for
+`F` and for any `F x`. By similar logic, if `id C \/ G` has an initial object in each fiber over `C`, these choices yield the left adjoint of `G`.
 
 Also consider the Yoneda lemma, `hom(Yo c, Pr) ~= Pr c`. Let us take `Yo : C -> [op C, Set]`, `Pr : 1 -> [op C, Set]`
 and create the comma category `Yo \/ Pr`. Objects in this category are given by `f : Yo a -> Pr`, so by the Yoneda
 Lemma, `f :: Pr a`. Let us state `f` is the terminal object. A morphism from `g :: Pr b` to `f` is given by
-`m : Yo b -> Yo a`, so `m : a -> b` which is unique. Then `Pr b ~= hom(Pr b, f) ~= hom(a, b)`, and since this
-is for any `b`, `Pr ~= hom(a, -)`. Thus, if `Yo \/ Pr` has a terminal object, `Pr` is representable.
+`m : Yo b -> Yo a`, so `m : b -> a` which is unique subject to `Pr m f = g`. Then `Pr b ~= hom(b, a)`, and since this
+is for any `b`, `Pr ~= hom(-, a)`. Thus, if `Yo \/ Pr` has a terminal object, `Pr` is representable.
 
 This demonstrates that the universal property of various categorical objects, such as limits, colimits, adjunctions
 and representable presheafs, share in common that they can be characterized in terms of comma categories. This suggests

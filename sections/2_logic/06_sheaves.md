@@ -27,7 +27,7 @@ and the initial object, which is the empty set. Each open set represents a selec
 meets (products) and morphisms are inclusions. In fact, this is a complete lattice, with all joins and meets.
 
 Given some open set, an open cover is a collection of open sets whose union is the original open set. Within the
-lattice, the intersection of open sets also form open sets, so that an open set can be conceptualized as the union of
+lattice, the finite intersections of open sets also form open sets, so that an open set can be conceptualized as the union of
 some, but not necessarily all, of a given open set's elements. This is exactly a sieve, and its elements form an open
 cover of the sieve. This is, in fact, more general and can work on categories that are not sets. This suggests that a
 categorification of topologies could be defined in terms of sieves.
@@ -77,11 +77,11 @@ strip is isomorphic to a circle from the perspective of its unique edge, but has
 Given a sieve `Si : R -> Yo c` and a presheaf `Pr : op C -> Set` so that `c :: C`. At some `Si x`, it is a subobject
 of `hom(x, c)`. Then, a natural transformation component-wise `A_x : Si x -> Pr x` sends each such morphism to an
 element of `Pr x`. In fact, the naturality condition imposes that for some morphism `f : d -> c` of the sieve,
-for some other morphism `g : e -> d`, `A_d (g . f) = Pr g (A_c f)`. The natural transformation is known as a matching
+for some other morphism `g : e -> d`, `A_e (g . f) = Pr g (A_d f)`. The natural transformation is known as a matching
 family, and it is a mapping of morphisms of a sieve to elements so that composability is respected.
 
 Let us denote `M_f` the element the matching family sent for morphism `f`. Note that a matching family is not
-necessarily a component of a sheaf. Given two morphisms `f, g : d -> c`, `M_f = Pr f c` could differ from
-`M_g = Pr g c`. Then, let us define an amalgamation as an `x :: c` so that for all `f : d -> c`, `M_f = Pr f x`.
-If for any matching family of `hom(Si, Pr)`, there is a unique amalgamation, then `Pr` is a sheaf. That is because
+necessarily a component of a sheaf. Given two morphisms `f, g : d -> c` and a section `x :: Pr c`, `M_f = Pr f x` could differ from
+`M_g = Pr g x`. Then, let us define an amalgamation as an `x :: Pr c` so that for all `f : d -> c` in the sieve, `M_f = Pr f x`.
+If for any matching family on any covering sieve, there is a unique amalgamation, then `Pr` is a sheaf. That is because
 each such matching family corresponds to a natural transformation that respects the gluing condition.
