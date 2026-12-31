@@ -1,16 +1,16 @@
 # II. 12. Kan Fibrations
 
 The definition of a Kan Complex is that of a simplicial set where all horns have fillers. If `S` is a simplicial set,
-selecting a horn is akin to a function `f : H n k -> S`, and a filler is a function `g : H n k -> Simp n`. Then, in
+selecting a horn is akin to a function `f : H n k -> S`, and the horn inclusion is a function `g : H n k -> Simp n`. Then, in
 order for all horns to have fillers, any such `f` must induce a morphism `l : Simp n -> S` so that the diagram
-commutes. The morphism `l` is known as a lift, as it lifts the filler, which is a morphism to a standard simplex, to
+commutes. The morphism `l` is known as a lift, as it extends the horn along the inclusion, which is a morphism to a standard simplex, to
 the structure of `S`. However, this is a trivial lift, as it induces no conditions on the filling property.
 
 We can reframe this as follows: a simplicial set is not dependent, so it is a morphism `S : y -> 1`to the terminal
-object in `SSet`. Instead, let us set `S : y -> x`, so that `S` is in the slice category `S / x`. Then, consider the
+object in `SSet`. Instead, let us set `S : y -> x`, so that `S` is in the slice category `SSet / x`. Then, consider the
 commuting diagram formed by `f : H n k -> y`, `g : H n k -> Simp n`, `h : Simp n -> x` and `S`. Then, a lift
 `l : Simp n -> y` which makes the diagram commute lifts a filler on `x` to a filler on `y`, which depends on `x`. If
-all such lifts exists, `l` is a Kan fibration. A Kan complex is a `s :: SSet` so that `S : s -> 1` is a Kan fibration.
+all such lifts exists, `S` is a Kan fibration. A Kan complex is a `s :: SSet` so that `S : s -> 1` is a Kan fibration.
 
 Clearly, the commuting square is given by a fiber product of `S : y -> x` and `h : Simp n -> x`, and each such pullback
 induces a morphism `l : Simp n -> y`. In other words, `l` is the result of base changing `h` along `S`. This is the

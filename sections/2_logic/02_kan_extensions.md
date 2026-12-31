@@ -19,7 +19,7 @@ generalizing, `P' :: [[C', D], [C, D]]` takes possible solutions to our original
 so that they become approximations of `F : C -> D`.
 
 Then, finding the best solution amounts to finding the terminal object in the comma category `P' \/ G`, for
-`G :: [C', D]`, so that any other solution factorizes to it uniquely. Or, alternatively, finding the initial object of
+`G :: [C, D]`, so that any other solution factorizes to it uniquely. Or, alternatively, finding the initial object of
 `G \/ P'`, which factorizes to any other solution uniquely. Recall that this is the same as finding the right adjoint
 and left adjoint functors respectively, which in the case of the diagonal functor, yield the limit and colimit functors.
 
@@ -32,8 +32,8 @@ as the right Kan extension, and the left adjoin is known as the left Kan extensi
 
 We can also formulate the property of adjunctions `F -| G` in terms of Kan extensions. The right adjoint of `F : C -> D`
 is isomorphic to the terminal object of `F \/ id C`. By inverting the comma category, we find that we must obtain the
-initial object of `id C \/ F`. Let `F` induce `P' : [C, C] -> [D, C]`. Then we have `id C \/ F ~= id C \/ P' (id C)`.
-So the left adjoint of `P'` specifically at value `id C` is isomorphic to the left adjoint of `F`. As such,
+initial object of `id C \/ F`. Let `F` induce `P' : [D, C] -> [C, C]`. Then we have `id C \/ F ~= id C \/ P' (id C)`.
+So the left adjoint of `P'` specifically at value `id C` is isomorphic to the right adjoint of `F`. As such,
 `G ~= Lan F (id C)`, and by analogy, `F ~= Ran G (id D)`. Note that the directions mirror the adjunction's.
 
 However, this induces a problem: we have defined Kan extensions as functors, and in this case, `Lan (id C)` is not
@@ -69,7 +69,6 @@ locally at `F`, suggests that `Ran P F` is the terminal object in `P' \/ id F`. 
 uniquely to it. Similarly, the natural transformation `b : F -> (Lan P F) P` is initial.
 
 This suggests another definition for Kan extensions: the right Kan extension is a functor `Ran P F` along with a
-natural transformation `a : (Ran P F) P -> F` which is terminal in `G P \/ F` for any `G`. The left Kan extension is a
-functor `Lan P F` along with a natural transformation `b : F -> (Lan P F) P` which is terminal in `F \/ G P` for any
-`G`. This demonstrates the sense in which Kan Extensions find the best solution, from the left or from the right,
+natural transformation `a : (Ran P F) P -> F` which is terminal in `P' \/ F`. The left Kan extension is a
+functor `Lan P F` along with a natural transformation `b : F -> (Lan P F) P` which is initial in `F \/ P'`. This demonstrates the sense in which Kan Extensions find the best solution, from the left or from the right,
 to the problem of reconstructing `F` after it's been diverted through `P`.

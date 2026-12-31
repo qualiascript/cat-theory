@@ -30,22 +30,22 @@ A natural transformation from `F` to `G` involves mapping all objects and morphi
 this case, we have only one morphism in each functor's image. As such, for a natural transformation from `a : F c -> c`
 to `b : F d -> d`, the components of the natural transformation are `f : c -> d` for the destination of the morphisms
 and `F f : F c -> F d` for the origins. Practically speaking, a morphism in the category of F-algebras is completely
-given by a morphism between the carriers of the F-algebra.
+given by a morphism between the carriers of the F-algebra satisfying `a . f = (F f) . b`.
 
 ## Initial algebra
 
 The initial object over `Alg`, if it exists, is referred to as an initial algebra. Let's assume that `a : F c -> c`
-is an initial algebra over `F`. Then, `b = F a : F F c -> F c` is also an algebra, so there is exactly one morphism
+is an initial algebra over `F`. Then, `b = F a : F F c -> F c` is also an algebra, so there is exactly one algebra homomorphism
 `f : c -> F c`. By tracking naturality, we get that `a . f = (F f) . (F a) : F c -> Fc`.
 
 However, `a : F c -> c` is also a valid algebra homomorphism from `b` to `a`. Then, `f . a : c -> c` constitutes a
 homomorphism from `a` to `a`. However, as `a` is initial, its unique homomorphism is `id c`. Hence, `f . a = id c`. By
 applying `F` on both sides, we get `(F f) . (F a) = id(F c)`, so `a . f = id(F c)`, meaning `f : c -> F c` is an
-isomorphism. Thus, `c = F c`, which we denote as `c` being a fixed point over `F`. This is known as Lambek's theorem.
+isomorphism. Thus, `c ~= F c`, which we denote as `c` being a fixed point over `F`. This is known as Lambek's theorem.
 
-In other words, if an initial algebra over `F` exists, it is `a : F c -> F c` where `a` is an isomorphism. For
-instance, given `C, X :: Set`, `F C = 1 + X * C`, the initial algebra on `C` is `a : F C -> 1 + X * C`, so we
-have that `C = 1 + X * C = 1 + X * (1 + X * C) = 1 + X * (1 + X * (1 + X * C))` etc. Consider what it would mean for
+In other words, if an initial algebra over `F` exists, it is `a : F c -> c` where `a` is an isomorphism. For
+instance, given `C, X :: Set`, `F C = 1 + X * C`, the initial algebra with carrier `C` is `a : 1 + X * C -> C`, so we
+have that `C ~= 1 + X * C ~= 1 + X * (1 + X * C) ~= 1 + X * (1 + X * (1 + X * C))` etc. Consider what it would mean for
 `l :: c`: at each coproduct, it must decide whether to pick `1` and terminate, or pick an `x :: X` to fill and
 continue the recursion. This is the same as selecting a number of elements of `X`, so it can be denoted `List X`.
 
@@ -53,14 +53,14 @@ continue the recursion. This is the same as selecting a number of elements of `X
 
 F-coalgebras are the dual concept to F-Algebras. Given a `F :: [C, C]`, an F-coalgebra comprises an object `c :: C`
 and a morphism `c -> F c`. A terminal coalgebra, if it exists, is the terminal object in the category of coalgebras.
-Similarly to F-Algebras, if it exists, the terminal coalgebra's value is given by `c = F c`. Types given by initial
+Similarly to F-Algebras, if it exists, the terminal coalgebra's value is given by `c ~= F c`. Types given by initial
 algebras are known as inductive types, and types given by terminal coalgebras are known as coinductive types.
 
 Coalgebras can be thought of as an encoding of potentially infinite sequential operations. For instance, for functor
-`F C = X + C * C`, there is no initial algebra `a : F C -> C`. In order to construct a `c :: C`, one would need
-`F c` first, so there are infinite steps to be followed. However, as a terminal algebra, there is no such requirement,
-so one can have `C = X + C * C = X + (X + C * C) + (X + C * C)` etc. This is an infinite binary tree with each leaf
-labeled some value `x :: X`. Thus, coalgebras have the unique property of being able to encode infinite data structures.
+`F C = X + C * C`, the initial algebra `a : F C -> C` in `Set` consists of finite binary trees. In order to construct a `c :: C`, one can pick a leaf in `X` or construct
+two smaller trees first, so there are only finitely many steps to be followed. However, in the terminal coalgebra, there is no such requirement,
+so one can have `C ~= X + C * C ~= X + (X + C * C) * (X + C * C)` etc. An element is a possibly infinite binary tree with each leaf
+labeled some value `x :: X`. Thus, coalgebras can encode infinite data structures.
 
 ## Catamorphisms, Anamorphisms and Hylomorphisms 
 
@@ -70,7 +70,7 @@ fixed point, it denotes some sort of recursive data structure, and the catamorph
 inhabitant of `c`. In other words, a catamorphism is a folding operation. 
 
 Dually, an anamorphism is the unique morphism from some F-coalgebra to the terminal coalgebra. It is an unfolding
-operation, as it maps into a recursive data structure. After mapping an algebra to a terminal coalgebra using an
-anamorphism, the result can often be seen from a different perspective as an initial algebra, for which there is
+operation, as it maps into a recursive data structure. After mapping a coalgebra to a terminal coalgebra using an
+anamorphism, the result can often be seen from a different perspective as an element of the initial algebra, for which there is
 a suitable catamorphism. The composition of an anamorphism and a catamorphism is called a hylomorphism, and is
 equivalent to first unfolding then folding. It can be used to implement recursive functions.
