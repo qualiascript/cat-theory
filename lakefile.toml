@@ -1,0 +1,6 @@
+name = "cat-theory"
+version = "0.1.0"
+defaultTargets = ["CatTheory"]
+
+[[lean_lib]]
+name = "CatTheory"
